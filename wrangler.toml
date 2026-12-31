@@ -1,5 +1,5 @@
 name = "win-go"
-main = "src/index.js"
+main = "worker/index.js"
 compatibility_date = "2026-12-30"
 account_id = "1271ee693523b102470a9ceaf228c668"
 
