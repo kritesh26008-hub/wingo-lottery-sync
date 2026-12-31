@@ -33,9 +33,12 @@ async function fetchJson(url, opts) {
   opts = opts || {};
   var res = await fetch(url, opts);
   if (!res.ok) throw new Error("HTTP " + res.status + " for " + url);
-  var ct = res.headers.get("content-type") || "";
-  if (ct.indexOf("application/json") >= 0) return res.json();
-  return res.text();
+  var text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    return text;
+  }
 }
 
 async function firebaseGet() {
